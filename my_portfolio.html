@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Misbah Khan Ghouri — Web Developer</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --surface: #111118;
+    --border: #1e1e2e;
+    --accent: #7fff6e;
+    --accent2: #6eb8ff;
+    --text: #e8e8f0;
+    --muted: #6b6b80;
+    --card: #13131c;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Mono', monospace;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Animated background grid */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(127,255,110,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(127,255,110,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 60px 24px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Header */
+  .header {
+    border: 1px solid var(--border);
+    background: var(--card);
+    padding: 48px;
+    margin-bottom: 24px;
+    position: relative;
+    overflow: hidden;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 200px; height: 200px;
+    background: radial-gradient(circle, rgba(127,255,110,0.12), transparent 70%);
+    border-radius: 50%;
+  }
+
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: -40px; left: 40px;
+    width: 140px; height: 140px;
+    background: radial-gradient(circle, rgba(110,184,255,0.08), transparent 70%);
+    border-radius: 50%;
+  }
+
+  .tag {
+    display: inline-block;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent);
+    border: 1px solid rgba(127,255,110,0.3);
+    padding: 4px 12px;
+    margin-bottom: 20px;
+    background: rgba(127,255,110,0.05);
+  }
+
+  .name {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(36px, 6vw, 64px);
+    font-weight: 800;
+    line-height: 1;
+    margin-bottom: 8px;
+    background: linear-gradient(135deg, #fff 40%, var(--accent) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .title {
+    font-size: 13px;
+    color: var(--muted);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 28px;
+  }
+
+  .contact-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .contact-row a {
+    color: var(--accent2);
+    text-decoration: none;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: color 0.2s;
+  }
+
+  .contact-row a:hover { color: var(--accent); }
+
+  .contact-row a::before { content: '→'; }
+
+  /* Section */
+  .section {
+    border: 1px solid var(--border);
+    background: var(--card);
+    padding: 36px 48px;
+    margin-bottom: 16px;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .section:nth-child(2) { animation-delay: 0.1s; }
+  .section:nth-child(3) { animation-delay: 0.2s; }
+  .section:nth-child(4) { animation-delay: 0.3s; }
+  .section:nth-child(5) { animation-delay: 0.4s; }
+
+  .section-label {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* Skills */
+  .skills-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .skill-tag {
+    font-size: 12px;
+    padding: 8px 18px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    letter-spacing: 1px;
+    transition: all 0.2s;
+    cursor: default;
+  }
+
+  .skill-tag:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: rgba(127,255,110,0.05);
+  }
+
+  .skill-tag.primary {
+    border-color: rgba(127,255,110,0.4);
+    color: var(--accent);
+    background: rgba(127,255,110,0.07);
+  }
+
+  /* Education */
+  .edu-block {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .edu-degree {
+    font-family: 'Syne', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+
+  .edu-school {
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .edu-badge {
+    font-size: 11px;
+    padding: 6px 14px;
+    border: 1px solid rgba(110,184,255,0.3);
+    color: var(--accent2);
+    background: rgba(110,184,255,0.05);
+    white-space: nowrap;
+    align-self: flex-start;
+  }
+
+  /* Projects */
+  .project-item {
+    padding: 20px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .project-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .project-item:first-child { padding-top: 0; }
+
+  .project-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .project-name a {
+    color: var(--text);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .project-name a:hover { color: var(--accent); }
+
+  .project-dot {
+    width: 6px; height: 6px;
+    background: var(--accent);
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .project-desc {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.7;
+    margin-left: 16px;
+  }
+
+  /* About */
+  .about-text {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 2;
+  }
+
+  .about-text span { color: var(--accent); }
+
+  /* Footer */
+  .footer {
+    text-align: center;
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 40px;
+    letter-spacing: 2px;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 600px) {
+    .header, .section { padding: 28px 24px; }
+    .edu-block { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="tag">Available for Opportunities</div>
+    <div class="name">Misbah Khan<br>Ghouri</div>
+    <div class="title">Web Developer &amp; CS Student</div>
+    <div class="contact-row">
+      <a href="/cdn-cgi/l/email-protection#abc6c2d8c9cac3c0c3cac5ccc3c4ded9c29d9eebccc6cac2c785c8c4c6"><span class="__cf_email__" data-cfemail="204d49534241484b48414e47484f555249161560474d41494c0e434f4d">[email&#160;protected]</span></a>
+      <a href="https://www.linkedin.com/in/misbah-khan-230679384/" target="_blank">LinkedIn Profile</a>
+      <a href="https://github.com/" target="_blank">GitHub</a>
+    </div>
+  </div>
+
+  <!-- About -->
+  <div class="section">
+    <div class="section-label">About</div>
+    <p class="about-text">
+      7th semester <span>BBIT student at Virtual University</span>, passionate about building clean and functional web experiences. Skilled in frontend technologies with a growing interest in full-stack development. Always looking to learn, build, and improve.
+    </p>
+  </div>
+
+  <!-- Skills -->
+  <div class="section">
+    <div class="section-label">Skills</div>
+    <div class="skills-grid">
+      <div class="skill-tag primary">HTML</div>
+      <div class="skill-tag primary">CSS</div>
+      <div class="skill-tag primary">JavaScript</div>
+      <div class="skill-tag">C</div>
+      <div class="skill-tag">C++</div>
+      <div class="skill-tag">Java</div>
+      <div class="skill-tag">Responsive Design</div>
+      <div class="skill-tag">Git &amp; GitHub</div>
+      <div class="skill-tag">Problem Solving</div>
+    </div>
+  </div>
+
+  <!-- Education -->
+  <div class="section">
+    <div class="section-label">Education</div>
+    <div class="edu-block">
+      <div>
+        <div class="edu-degree">Bachelor of Business &amp; IT (BBIT)</div>
+        <div class="edu-school">Virtual University of Pakistan</div>
+      </div>
+      <div class="edu-badge">7th Semester — In Progress</div>
+    </div>
+  </div>
+
+  <!-- Projects -->
+  <div class="section">
+    <div class="section-label">Projects</div>
+    <div class="project-item">
+      <div class="project-name">
+        <div class="project-dot"></div>
+        <a href="https://github.com/" target="_blank">GitHub Projects</a>
+      </div>
+      <div class="project-desc">Small frontend tasks and practice projects — HTML, CSS &amp; JavaScript exercises uploaded on GitHub. Continuously adding new work as skills grow.</div>
+    </div>
+    <div class="project-item">
+      <div class="project-name">
+        <div class="project-dot"></div>
+        <a href="#">Portfolio Website</a>
+      </div>
+      <div class="project-desc">Personal resume website built with pure HTML, CSS &amp; JavaScript. Hosted on GitHub 
